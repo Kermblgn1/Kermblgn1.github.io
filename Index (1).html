@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeynep & Kerim | Anı Defteri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fffafb;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .heart-animation {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .memory-card:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="glass-nav sticky top-0 z-50 px-6 py-4 flex justify-between items-center border-b border-rose-100">
+        <div class="text-xl md:text-2xl font-bold bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent flex items-center gap-2">
+            Zeynep <span class="heart-animation text-rose-500">❤️</span> Kerim
+        </div>
+        <button onclick="toggleModal(true)" class="bg-rose-500 hover:bg-rose-600 text-white px-5 py-2 rounded-full flex items-center gap-2 transition-all shadow-lg shadow-rose-200 text-sm font-semibold">
+            <span>Anı Ekle</span>
+        </button>
+    </nav>
+
+    <!-- Hero / Counter Section -->
+    <header class="py-16 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-block p-2 px-5 rounded-full bg-rose-100 text-rose-600 font-semibold mb-6 text-sm">
+                18.11.2022'den Beri Aşkla...
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-10 tracking-tight">
+                Birlikte Geçen Her An <br><span class="text-rose-500">Çok Değerli</span>
+            </h1>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto" id="timer">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-rose-50">
+                    <div id="days" class="text-3xl md:text-4xl font-black text-rose-500">0</div>
+                    <div class="text-slate-400 text-xs font-bold uppercase mt-1">Gün</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-rose-50">
+                    <div id="hours" class="text-3xl md:text-4xl font-black text-rose-500">0</div>
+                    <div class="text-slate-400 text-xs font-bold uppercase mt-1">Saat</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-rose-50">
+                    <div id="minutes" class="text-3xl md:text-4xl font-black text-rose-500">0</div>
+                    <div class="text-slate-400 text-xs font-bold uppercase mt-1">Dakika</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-rose-50">
+                    <div id="seconds" class="text-3xl md:text-4xl font-black text-rose-500">0</div>
+                    <div class="text-slate-400 text-xs font-bold uppercase mt-1">Saniye</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Memories Grid -->
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <div class="flex items-center gap-4 mb-10">
+            <h3 class="text-2xl font-bold text-slate-800">Anılarımız</h3>
+            <div class="h-[1px] flex-grow bg-rose-100"></div>
+        </div>
+
+        <div id="memories-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Anılar buraya JS ile yüklenecek -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-16 text-center text-slate-400 text-sm border-t border-rose-50 mt-20">
+        <p class="font-semibold">Zeynep & Kerim</p>
+        <p class="mt-2 flex items-center justify-center gap-1 italic">Sonsuza dek birlikte 🤍</p>
+    </footer>
+
+    <!-- Modal - Anı Ekleme -->
+    <div id="modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-[2rem] overflow-hidden shadow-2xl">
+            <div class="p-8 border-b border-slate-50 flex justify-between items-center">
+                <h3 class="text-xl font-bold">Yeni Bir Anı Ekle</h3>
+                <button onclick="toggleModal(false)" class="text-slate-400 hover:text-slate-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <form id="memory-form" class="p-8 space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Anı Başlığı</label>
+                    <input id="title" required type="text" placeholder="Örn: İlk Akşam Yemeği" class="w-full px-5 py-3 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-rose-500 outline-none transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Tarih</label>
+                        <input id="date" required type="date" class="w-full px-5 py-3 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-rose-500 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Görsel URL</label>
+                        <input id="imageUrl" type="url" placeholder="https://..." class="w-full px-5 py-3 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-rose-500 outline-none transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Notunuz</label>
+                    <textarea id="note" required rows="3" placeholder="O an neler yaşandı?" class="w-full px-5 py-3 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-rose-500 outline-none transition-all resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-rose-200 transition-all transform active:scale-95">
+                    Anıyı Kaydet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sayaç Başlangıç Tarihi: 18.11.2022
+        const startDate = new Date('2022-11-18T00:00:00').getTime();
+
+        function updateCounter() {
+            const now = new Date().getTime();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Modal Kontrolü
+        function toggleModal(show) {
+            const modal = document.getElementById('modal');
+            modal.classList.toggle('hidden', !show);
+        }
+
+        // Yerel Depolama (LocalStorage) üzerinden anı yönetimi
+        let memories = JSON.parse(localStorage.getItem('zk_memories')) || [];
+
+        function saveMemories() {
+            localStorage.setItem('zk_memories', JSON.stringify(memories));
+            renderMemories();
+        }
+
+        function renderMemories() {
+            const container = document.getElementById('memories-container');
+            if (memories.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-20 text-center border-2 border-dashed border-rose-100 rounded-[2rem]">
+                        <p class="text-slate-400">Henüz hiç anı yok. Hadi bir tane ekle!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = memories.sort((a,b) => new Date(b.date) - new Date(a.date)).map((m, index) => `
+                <article class="memory-card group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-50">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${m.imageUrl || 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800'}" 
+                             class="w-full h-full object-cover transition-transform duration-500" 
+                             onerror="this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800'">
+                        <button onclick="deleteMemory(${index})" class="absolute top-4 right-4 p-2 bg-white/90 rounded-full text-rose-500 hover:bg-rose-500 hover:text-white transition-all shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-rose-400 mb-2 uppercase">${new Date(m.date).toLocaleDateString('tr-TR')}</div>
+                        <h4 class="text-xl font-bold text-slate-800 mb-2">${m.title}</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">"${m.note}"</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function deleteMemory(index) {
+            if(confirm('Bu anıyı silmek istiyor musun?')) {
+                memories.splice(index, 1);
+                saveMemories();
+            }
+        }
+
+        document.getElementById('memory-form').onsubmit = function(e) {
+            e.preventDefault();
+            const newMem = {
+                title: document.getElementById('title').value,
+                date: document.getElementById('date').value,
+                imageUrl: document.getElementById('imageUrl').value,
+                note: document.getElementById('note').value
+            };
+            memories.push(newMem);
+            saveMemories();
+            toggleModal(false);
+            this.reset();
+        };
+
+        // Başlangıçta anıları yükle
+        renderMemories();
+    </script>
+</body>
+</html>
+
